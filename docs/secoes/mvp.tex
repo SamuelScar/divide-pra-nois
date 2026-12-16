@@ -22,7 +22,9 @@ O MVP deverá contemplar o registro de dívidas tanto pelo credor quanto pelo de
 
 Cada dívida constituirá uma obrigação independente, com origem, condições, saldo e histórico próprios. Uma mesma relação entre duas pessoas poderá compreender múltiplas obrigações, sem que estas sejam necessariamente consolidadas em um único saldo.
 
-O acompanhamento deverá admitir dívidas com ou sem vencimentos previamente definidos, incluindo aquelas cujo pagamento tenha sido acordado de forma parcelada.
+O acompanhamento deverá admitir dívidas simples, com data prevista para pagamento opcional, e dívidas parceladas, com valores e vencimentos definidos para cada parcela.
+
+A dívida deverá ser automaticamente encerrada quando seu saldo atingir zero. A reabertura será permitida mediante alteração da dívida, observando-se o consentimento bilateral quando aplicável. Para novas obrigações, deverá ser favorecida a criação de registros independentes, em vez da reutilização de dívidas encerradas.
 
 \subsubsection{Acompanhamento pessoal e colaborativo}
 
@@ -36,25 +38,48 @@ Uma dívida inicialmente pessoal poderá ser posteriormente compartilhada com ou
 
 O estabelecimento da colaboração estará condicionado ao reconhecimento das informações compartilhadas pela contraparte.
 
-Uma vez estabelecida a colaboração, o MVP não oferecerá mecanismos para seu encerramento formal ou conversão em registros exclusivamente pessoais. A ausência de novas interações por uma das partes não implicará a exclusão da obrigação ou de seu histórico.
+O MVP deverá permitir que qualquer participante encerre a colaboração e que ambos prossigam com registros pessoais independentes, preservando as últimas informações reconhecidas conjuntamente. As solicitações não confirmadas permanecerão no histórico de ambas as partes, sem efeito financeiro e sem possibilidade de confirmação após o encerramento daquela colaboração.
+
+O compartilhamento posterior de uma dívida seguirá o mesmo fluxo de reconhecimento adotado para uma dívida inicialmente pessoal. Não haverá reconciliação automática dos registros mantidos separadamente pelas partes.
+
+O usuário poderá conservar simultaneamente um registro pessoal e outro colaborativo que representem a mesma obrigação, sendo responsável por eventuais atualizações do registro pessoal. O acompanhamento colaborativo constituirá a referência principal, devendo ser possível evitar a contabilização duplicada da obrigação nas informações apresentadas ao usuário.
+
+A exclusão de uma dívida colaborativa do acompanhamento do usuário exigirá o encerramento da colaboração e a posterior exclusão de seu próprio registro pessoal. Nenhuma dessas ações deverá remover o registro da outra parte ou representar quitação da dívida.
 
 \subsubsection{Pagamentos e comprovantes}
 
-A aplicação deverá permitir o registro de pagamentos integrais, parciais e antecipados, possibilitando o acompanhamento do saldo remanescente de cada obrigação.
+A aplicação deverá permitir o registro de pagamentos integrais, parciais e antecipados, possibilitando o acompanhamento do saldo remanescente de cada obrigação. Cada pagamento deverá possuir valor positivo e não poderá ultrapassar o saldo devedor da dívida.
 
 No escopo do MVP, cada pagamento será associado a uma única dívida. A distribuição de um pagamento entre múltiplas obrigações não será contemplada nesta etapa.
 
+O usuário deverá informar a dívida, o valor e a data do pagamento, podendo acrescentar uma descrição. A data de registro na aplicação deverá ser preservada independentemente da data informada para o pagamento.
+
 O registro poderá incluir comprovantes, cuja apresentação será opcional e não substituirá o reconhecimento da transação pelas partes envolvidas.
 
-Nas dívidas colaborativas, os pagamentos deverão ser submetidos à confirmação da contraparte. A recusa de um pagamento deverá ser acompanhada de justificativa e permanecer registrada no histórico, sem produzir efeitos sobre o saldo reconhecido da obrigação.
+Nas dívidas colaborativas, os pagamentos deverão ser submetidos à confirmação da contraparte. A recusa de um pagamento deverá ser acompanhada de justificativa e permanecer registrada no histórico, sem produzir efeitos sobre o saldo reconhecido da obrigação. O responsável pelo registro poderá corrigi-lo e submetê-lo novamente à confirmação.
+
+Uma vez confirmado o pagamento, qualquer uma das partes poderá solicitar a correção do registro. A alteração somente produzirá efeitos após novo consentimento bilateral e deverá preservar o registro original no histórico. Nas dívidas pessoais, a correção produzirá efeitos imediatos, também com preservação do histórico.
+
+Deverá ser oferecida a possibilidade de registrar a quitação integral do saldo remanescente, tanto em dívidas simples quanto em parceladas. No segundo caso, a quitação compreenderá todas as parcelas ainda não liquidadas, inclusive as vincendas. Nas dívidas colaborativas, o encerramento pelo pagamento integral dependerá de sua confirmação pela contraparte.
 
 A aplicação não oferecerá mecanismos de mediação, arbitragem ou discussão de divergências. A resolução de eventuais conflitos permanecerá sob responsabilidade das pessoas envolvidas.
 
 \subsubsection{Parcelamentos e vencimentos}
 
-O MVP deverá permitir o estabelecimento de condições de pagamento parcelado, contemplando a definição dos valores e vencimentos das parcelas.
+O MVP deverá permitir o estabelecimento de condições de pagamento parcelado, contemplando a definição obrigatória dos valores e vencimentos das parcelas.
 
-O acompanhamento deverá possibilitar a identificação das parcelas quitadas, pendentes e em atraso, bem como a disponibilização de lembretes relacionados aos vencimentos.
+O acompanhamento deverá possibilitar a identificação das parcelas quitadas, parcialmente pagas, pendentes e em atraso, bem como a disponibilização de lembretes relacionados aos vencimentos.
+
+O pagamento inferior ao valor devido de uma parcela manterá o saldo remanescente em aberto na própria parcela, sem alterar seu vencimento ou transferir automaticamente o valor restante para a parcela seguinte.
+
+O pagamento superior ao valor devido de uma parcela, limitado ao saldo total da dívida, poderá ser distribuído de acordo com um dos seguintes critérios:
+
+\begin{itemize}
+    \item abatimento das parcelas seguintes, na ordem de seus vencimentos;
+    \item abatimento das parcelas finais, reduzindo o saldo a partir do final do parcelamento.
+\end{itemize}
+
+O critério poderá ser definido opcionalmente na criação da dívida, independentemente de o responsável pelo registro ser o credor ou o devedor. Na ausência de uma definição prévia, quem registrar o pagamento poderá escolher o critério no momento do registro. Nas dívidas colaborativas, tanto as condições previamente estabelecidas quanto a distribuição proposta no momento do pagamento deverão ser reconhecidas pelas partes.
 
 Os mecanismos de notificação deverão respeitar os princípios de privacidade, autonomia e leveza na comunicação, evitando que o acompanhamento das obrigações se transforme em uma forma de cobrança excessiva.
 
@@ -62,11 +87,15 @@ Os mecanismos de notificação deverão respeitar os princípios de privacidade,
 
 As condições inicialmente estabelecidas para uma dívida poderão ser modificadas ao longo de sua existência, permitindo adequar os acordos às circunstâncias das pessoas envolvidas.
 
-O MVP deverá contemplar alterações no valor da obrigação, na quantidade de parcelas, nos vencimentos e nas demais condições de pagamento, incluindo acréscimos, abatimentos, compensações e perdões totais ou parciais.
+O MVP deverá contemplar alterações no valor da obrigação, na quantidade de parcelas, nos vencimentos e nas demais condições de pagamento, incluindo acréscimos, abatimentos, compensações e perdões totais ou parciais. Não será necessário oferecer operações específicas para cada modalidade de ajuste, podendo essas situações ser representadas por edições da dívida, distinguindo-as dos registros de pagamentos realizados.
+
+A renegociação deverá possibilitar a conversão de dívidas simples em parceladas, a alteração de parcelamentos existentes e sua conversão em dívidas simples. A proposta poderá abranger a totalidade da obrigação ou o saldo remanescente. Os pagamentos anteriores e as condições substituídas deverão permanecer no histórico.
 
 A incidência de juros constituirá uma condição opcional da obrigação. Sua existência e seus critérios de aplicação deverão decorrer do acordo estabelecido entre as partes, não sendo impostos pela aplicação.
 
-Nas dívidas colaborativas, qualquer renegociação ou ajuste que afete as condições reconhecidas da obrigação dependerá do consentimento bilateral.
+Nas dívidas colaborativas, qualquer alteração da dívida, inclusive de informações descritivas, deverá ser submetida ao consentimento bilateral e acompanhada de justificativa obrigatória. Poderão ser disponibilizados motivos predefinidos para facilitar o registro, sem impedir a apresentação de justificativas personalizadas. Nas dívidas pessoais, as alterações não dependerão de confirmação externa.
+
+O perdão parcial poderá ser representado por uma edição que reduza o valor devido. O perdão integral deverá resultar em saldo zero e no encerramento da dívida, sem ser contabilizado como um pagamento que não ocorreu.
 
 As alterações deverão preservar o histórico dos acordos anteriores, permitindo compreender a evolução da dívida sem modificar silenciosamente os registros já estabelecidos.
 
@@ -74,32 +103,18 @@ As alterações deverão preservar o histórico dos acordos anteriores, permitin
 
 A preservação do histórico constitui uma característica essencial do MVP, e não uma funcionalidade complementar.
 
-A aplicação deverá permitir a compreensão da evolução de cada obrigação, incluindo sua origem, os pagamentos registrados, as confirmações, as recusas e as alterações nas condições estabelecidas.
+A aplicação deverá permitir a compreensão da evolução de cada obrigação, incluindo sua origem, os pagamentos registrados, as confirmações, as recusas, as correções e as alterações nas condições estabelecidas.
 
-Nas relações colaborativas, deverá ser possível distinguir as informações propostas por uma das partes daquelas efetivamente reconhecidas por ambas.
+Nas relações colaborativas, deverá ser possível distinguir as informações propostas por uma das partes daquelas efetivamente reconhecidas por ambas. O histórico também deverá contemplar as solicitações não confirmadas em razão do encerramento da colaboração, sem atribuir efeitos financeiros a essas ocorrências.
 
 A rastreabilidade deverá contribuir para a transparência das relações financeiras, sem introduzir complexidade desnecessária à experiência dos usuários.
 
-\subsection{Funcionalidades postergadas}
+\subsubsection{Listagem e resumo das obrigações}
 
-Determinadas funcionalidades identificadas durante a concepção do domínio não serão incorporadas ao MVP. Sua postergação decorre da possibilidade de validar a proposta central da aplicação sem introduzir, nesta etapa, a complexidade adicional associada a esses cenários.
+A aplicação deverá permitir a organização e a consulta das dívidas por meio de filtros que contemplem sua situação, a existência de parcelamento, a modalidade de acompanhamento e a posição do usuário na relação financeira. Deverá ser possível identificar dívidas em aberto, parcialmente pagas, quitadas e vencidas, distinguir registros pessoais de colaborativos e consultar separadamente valores a pagar e a receber.
 
-Entre as funcionalidades postergadas, encontram-se:
+Nas dívidas parceladas, deverá ser possível consultar aquelas que possuam parcelas em aberto no mês corrente. As condições de pagamento parcial e de atraso não deverão ser tratadas como mutuamente exclusivas.
 
-\begin{itemize}
-    \item divisão de despesas coletivas e acompanhamento de obrigações originadas em grupos;
-    \item distribuição de um único pagamento entre múltiplas dívidas;
-    \item manutenção de dívidas contínuas, destinadas à consolidação de sucessivas movimentações financeiras entre duas pessoas;
-    \item criação de registros individuais a partir de dívidas colaborativas;
-    \item encerramento formal da colaboração entre as partes.
-\end{itemize}
+O MVP deverá oferecer um painel de resumo financeiro, destinad
 
-A postergação dessas funcionalidades não representa sua exclusão definitiva da proposta do produto. Sua incorporação deverá ser avaliada em etapas posteriores, considerando a experiência adquirida durante o desenvolvimento e a utilização da primeira versão.
-
-\subsection{Perspectivas de evolução}
-
-Embora o MVP estabeleça os limites da primeira versão funcional, as decisões de modelagem e arquitetura deverão considerar as possibilidades de evolução identificadas durante a concepção do domínio.
-
-Busca-se estabelecer uma base que favoreça a incorporação gradual de novas funcionalidades, reduzindo a necessidade de alterações estruturais significativas à medida que o produto evolua.
-
-Essa preocupação não deverá, entretanto, justificar a implementação antecipada de funcionalidades postergadas ou a adoção de abstrações cuja necessidade ainda não tenha sido demonstrada. As decisões técnicas deverão equilibrar simplicidade, manutenibilidade e extensibilidade, considerando tanto as necessidades atuais quanto as perspectivas de evolução do produto.
+Uhum.
