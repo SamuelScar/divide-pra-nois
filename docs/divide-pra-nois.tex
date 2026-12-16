@@ -1,0 +1,120 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+]{hyperref}
+
+\geometry{a4paper, margin=2cm}
+\onehalfspacing
+\hypersetup{
+    pdftitle={Divide pra Nois -- Visão conceitual},
+    pdfsubject={Documento inicial de visão e domínio}
+}
+\newcommand{\principio}[1]{\begin{quote}\bfseries #1\end{quote}}
+
+\title{Divide pra Nois\\[0.5em]\large Visão conceitual do projeto}
+\author{}
+\date{15 de dezembro de 2026\\
+    Documento de visão -- Versão 0.1\\
+    Documento em evolução}
+
+\begin{document}
+\maketitle
+\principio{Organizar as relações financeiras informais entre pessoas de maneira simples, colaborativa, privada e leve.}
+
+\section{Contexto e motivação}
+Empréstimos de dinheiro, compras feitas em nome de outras pessoas e despesas compartilhadas são situações comuns nas relações entre familiares, amigos, casais e outros grupos próximos. Por seu caráter informal, esses acordos frequentemente são acompanhados por anotações dispersas, conversas em aplicativos de mensagens, comprovantes bancários e pela memória das pessoas envolvidas.
+
+Com o passar do tempo, torna-se difícil lembrar a origem de cada dívida, os valores já pagos, as parcelas restantes e os acordos estabelecidos. Além da desorganização, a necessidade de cobrar ou justificar um pagamento pode gerar constrangimentos e conflitos que poderiam ser evitados com informações mais claras e acessíveis.
+
+O Divide pra Nois (DPN) surge de experiências pessoais com essas situações. Trata-se de um projeto sem finalidade lucrativa, motivado pelo aprendizado e pelo aprimoramento de conhecimentos, mas concebido para uso real por seu idealizador e por outras pessoas interessadas.
+
+\section{Propósito e limites}
+A proposta é oferecer uma aplicação web que permita registrar e acompanhar obrigações financeiras informais, tanto do ponto de vista de quem deve quanto de quem tem valores a receber. O foco está na organização da relação entre as pessoas, e não na administração integral de suas finanças pessoais.
+
+O DPN não movimentará dinheiro, concederá crédito, realizará transferências, integrará serviços bancários ou atuará como intermediário de pagamentos no escopo inicial. Os pagamentos ocorrerão fora da aplicação; nela serão registrados os acontecimentos e os acordos correspondentes.
+
+Tampouco se pretende criar uma ferramenta de cobrança coercitiva ou um mecanismo que imponha obrigações a terceiros. O registro de uma dívida ou de um comprovante não constitui, por si só, validação independente de uma transação. A aplicação auxiliará o acompanhamento, sem substituir a confiança e o diálogo entre as pessoas.
+
+\section{Concepção do domínio}
+\subsection{Registro pessoal e colaborativo}
+Uma dívida poderá ser registrada por qualquer uma das partes, seja ela credora ou devedora. Quando a outra pessoa não utilizar a aplicação, o registro poderá permanecer exclusivamente pessoal, permitindo que o usuário acompanhe valores, pagamentos e histórico sem depender de adesão de terceiros.
+
+Quando ambas as partes utilizarem o DPN, a dívida poderá ser acompanhada de forma colaborativa, desde que reconhecida por ambas. A simples indicação de uma pessoa como devedora não deverá atribuir a ela uma obrigação compartilhada sem seu consentimento. Se não houver concordância, o interessado poderá manter o seu registro pessoal, sem imputar automaticamente a dívida ao saldo da outra pessoa.
+
+\subsection{Organização das obrigações}
+A organização por dívida é a referência inicial: uma pessoa poderá ter mais de uma obrigação com a mesma contraparte, cada qual com origem, saldo e histórico próprios. Essa separação facilita compreender não apenas quanto se deve, mas também por que se deve.
+
+Considera-se também a possibilidade de manter uma dívida contínua entre duas pessoas, na qual valores sejam acrescentados ou abatidos ao longo do tempo. A conveniência dessa modalidade e sua relação com as dívidas pontuais serão avaliadas posteriormente.
+
+\subsection{Pagamentos, alterações e acordos}
+A aplicação deverá representar situações do cotidiano, sem presumir que toda dívida permaneça fixa ou seja quitada de uma única vez. Entre as possibilidades discutidas estão:
+\begin{itemize}
+  \item pagamentos integrais, parciais, antecipados ou parcelados;
+  \item um pagamento que abata mais de uma dívida com a mesma pessoa;
+  \item compensação acordada, como pagar uma despesa em nome do credor;
+  \item acréscimos, juros convencionados, renegociação e perdão total ou parcial.
+\end{itemize}
+
+Nas relações colaborativas, mudanças nos valores e nas condições da dívida deverão respeitar a concordância das partes. O usuário poderá anexar comprovantes aos pagamentos, inclusive quando a outra pessoa já participa da aplicação. Essa prática aproxima o DPN dos hábitos existentes, sem tornar o comprovante obrigatório nem tratá-lo como garantia de recebimento.
+
+\subsection{Despesas em grupo}
+Uma despesa paga por uma pessoa em benefício de várias outras poderá originar obrigações individuais. O credor poderá acompanhar o conjunto de valores a receber; cada participante terá acesso apenas à sua própria obrigação e aos respectivos registros, evitando a exposição dos pagamentos dos demais.
+
+\section{Princípios de experiência e confiança}
+\subsection{Leveza na comunicação}
+Cobrar dinheiro e estar em dívida são situações potencialmente desconfortáveis. O nome Divide pra Nois expressa a intenção de reduzir a formalidade dessa interação. A identidade visual, as mensagens e as notificações poderão adotar uma linguagem próxima, descontraída e, quando apropriado, bem-humorada. O humor não deverá constranger, ridicularizar ou pressionar pessoas por suas dívidas, nem comprometer a clareza das informações.
+
+\subsection{Privacidade e autonomia}
+Os dados de uma relação financeira devem ser acessíveis apenas às pessoas pertinentes àquela relação, respeitando a distinção entre registros pessoais e compartilhados. A colaboração é uma possibilidade de uso, não uma condição para que alguém consiga organizar suas próprias dívidas.
+
+\subsection{Integridade e simplicidade}
+O histórico deve permitir entender como uma dívida surgiu, foi modificada e eventualmente encerrada. A orientação discutida é preservar registros já reconhecidos pelas partes e representar correções por novos registros, em vez de alterar silenciosamente o passado. A outra parte deve poder confirmar ou contestar informações compartilhadas, sem editar diretamente o lançamento de outra pessoa.
+
+A preservação do histórico não deve, contudo, tornar a experiência excessivamente burocrática. O equilíbrio entre confirmação, liberdade de correção, rastreabilidade e facilidade de uso será aprofundado quando forem discutidas as regras de negócio.
+
+\section{Direções já estabelecidas e questões em aberto}
+\textbf{Direções estabelecidas:} projeto sem finalidade lucrativa; aplicação web de acompanhamento, sem intermediação financeira; uso pessoal e colaborativo; consentimento bilateral; privacidade individual em despesas coletivas; possibilidade de anexar comprovantes e registrar mudanças acordadas; comunicação leve e histórico confiável.
+
+\textbf{Questões em aberto:} a adoção de dívidas contínuas, a distribuição de um pagamento entre obrigações, os critérios de compensação e renegociação, as regras para registros ainda não confirmados e o nível de detalhe necessário para conservar o histórico. Também deverão ser avaliados os limites de notificações, para que sejam úteis sem se tornarem instrumentos de pressão.
+
+Este documento registra a visão inicial e não constitui uma especificação definitiva de requisitos. A priorização de funcionalidades, os fluxos de interação, a arquitetura, a modelagem de dados e as decisões de implementação ficam reservados para etapas posteriores.
+
+\section{Panorama inicial de soluções existentes}
+A análise de soluções semelhantes tem finalidade exploratória e educacional. Não se busca demonstrar superioridade competitiva, mas conhecer abordagens já adotadas para problemas relacionados e identificar referências úteis ao amadurecimento do projeto.
+
+\subsection*{Divisão de despesas compartilhadas}
+\textbf{Splitwise} e \textbf{Tricount} permitem organizar despesas entre pessoas, calcular participações e registrar acertos. São referências para situações como viagens, refeições e custos de convivência, nas quais mais de uma pessoa participa de uma despesa. O DPN também considera esses cenários, embora sua motivação inicial esteja centrada no acompanhamento de obrigações informais ao longo do tempo.\cite{splitwise,tricount}
+
+\subsection*{Controle pessoal de dívidas}
+O \textbf{DebtTracker: Dívidas e Fiado} descreve uma abordagem de controle individual, com acompanhamento por pessoa, pagamentos parciais, parcelas, vencimentos e anexos de comprovantes. Essa modalidade é relevante porque permite organização mesmo quando a outra parte não utiliza o mesmo serviço.\cite{debttracker}
+
+\subsection*{Acompanhamento colaborativo}
+O \textbf{Quita} apresenta registros de empréstimos com reconhecimento bilateral, pagamentos sujeitos a confirmação e possibilidade de registrar divergências. O \textbf{Quem Deve} também descreve o acompanhamento compartilhado de dívidas, com comunicação de pagamentos e confirmação de recebimentos. São referências especialmente próximas da concepção colaborativa discutida para o DPN.\cite{quita,quemdeve}
+
+A existência de soluções semelhantes não reduz a finalidade do projeto. O interesse permanece em desenvolver uma aplicação própria, útil em situações reais, explorando as decisões de produto e os desafios de seu domínio. A combinação proposta de controle individual, colaboração consentida, privacidade e linguagem leve representa a identidade pretendida, não uma alegação de exclusividade no mercado.
+
+\textit{Limitação da pesquisa:} o levantamento considera descrições públicas dos produtos, consultadas em 15 de dezembro de 2026. Não houve testes práticos nem avaliação exaustiva de funcionalidades, disponibilidade ou condições de uso.
+
+\begingroup
+\small
+\renewcommand{\refname}{Referências consultadas}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{splitwise} Splitwise. \href{https://kb.splitwise.com/getting-started/how-do-i-use-splitwise}{How do I use Splitwise?} Central de ajuda.
+\bibitem{tricount} Tricount. \href{https://www.tricount.com/en-us/features}{Features: shared expenses, splits and repayments}. Site oficial.
+\bibitem{debttracker} DebtTracker: Dívidas e Fiado. \href{https://apps.apple.com/br/app/id6763397835}{Descrição na App Store}.
+\bibitem{quita} Quita: Empréstimos e Dívidas. \href{https://apps.apple.com/br/app/id6832811091}{Descrição na App Store}.
+\bibitem{quemdeve} Quem Deve: Fiado e Dívidas. \href{https://apps.apple.com/br/app/id6752876054}{Descrição na App Store}.
+\end{thebibliography}
+\endgroup
+\end{document}
