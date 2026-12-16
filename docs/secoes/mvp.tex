@@ -115,6 +115,28 @@ A aplicação deverá permitir a organização e a consulta das dívidas por mei
 
 Nas dívidas parceladas, deverá ser possível consultar aquelas que possuam parcelas em aberto no mês corrente. As condições de pagamento parcial e de atraso não deverão ser tratadas como mutuamente exclusivas.
 
-O MVP deverá oferecer um painel de resumo financeiro, destinad
+O MVP deverá oferecer um painel de resumo financeiro, destinado à apresentação de informações básicas sobre as obrigações registradas. O painel deverá informar os totais a pagar e a receber, os valores já pagos e recebidos e os valores vencidos, permitindo a seleção de um período para consulta.
 
-Uhum.
+Os valores relativos a dívidas colaborativas deverão considerar somente as informações reconhecidas por ambas as partes. O painel deverá distinguir pagamentos realizados de alterações que reduzam o saldo sem representar pagamento. Relatórios analíticos e visualizações avançadas não integram o escopo inicial.
+
+\subsection{Funcionalidades postergadas}
+
+Determinadas funcionalidades identificadas durante a concepção do domínio não serão incorporadas ao MVP. Sua postergação decorre da possibilidade de validar a proposta central da aplicação sem introduzir, nesta etapa, a complexidade adicional associada a esses cenários.
+
+Entre as funcionalidades postergadas, encontram-se:
+
+\begin{itemize}
+    \item divisão de despesas coletivas e acompanhamento de obrigações originadas em grupos;
+    \item distribuição de um único pagamento entre múltiplas dívidas;
+    \item manutenção de dívidas contínuas, destinadas à consolidação de sucessivas movimentações financeiras entre duas pessoas.
+\end{itemize}
+
+A postergação dessas funcionalidades não representa sua exclusão definitiva da proposta do produto. Sua incorporação deverá ser avaliada em etapas posteriores, considerando a experiência adquirida durante o desenvolvimento e a utilização da primeira versão.
+
+\subsection{Perspectivas de evolução}
+
+Embora o MVP estabeleça os limites da primeira versão funcional, as decisões de modelagem e arquitetura deverão considerar as possibilidades de evolução identificadas durante a concepção do domínio.
+
+Busca-se estabelecer uma base que favoreça a incorporação gradual de novas funcionalidades, reduzindo a necessidade de alterações estruturais significativas à medida que o produto evolua.
+
+Essa preocupação não deverá, entretanto, justificar a implementação antecipada de funcionalidades postergadas ou a adoção de abstrações cuja necessidade ainda não tenha sido demonstrada. As decisões técnicas deverão equilibrar simplicidade, manutenibilidade e extensibilidade, considerando tanto as necessidades atuais quanto as perspectivas de evolução do produto.
