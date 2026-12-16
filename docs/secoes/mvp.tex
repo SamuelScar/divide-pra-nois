@@ -1,0 +1,101 @@
+\section{Delimitação do produto mínimo viável}
+
+\subsection{Critérios de delimitação}
+
+A definição do produto mínimo viável (\textit{Minimum Viable Product} -- MVP) do Divide pra Nois não está condicionada à necessidade de lançamento comercial, ao atendimento de demandas contratuais ou à redução do tempo de disponibilização do produto. Considerando o caráter educacional do projeto, busca-se estabelecer uma primeira versão funcional que permita validar sua proposta central e explorar os desafios de engenharia associados ao domínio.
+
+Nesse contexto, a delimitação do MVP não consiste simplesmente em selecionar o menor conjunto possível de funcionalidades, mas em identificar aquelas necessárias para representar, de maneira coerente, as relações financeiras informais que motivaram a concepção da aplicação.
+
+O acompanhamento pessoal e colaborativo das obrigações, o consentimento entre as partes e a preservação do histórico constituem elementos fundamentais dessa proposta. A ausência de qualquer um desses elementos comprometeria a validação do produto conforme originalmente concebido.
+
+\subsection{Escopo funcional}
+
+\subsubsection{Usuários e contrapartes}
+
+A aplicação deverá permitir a identificação dos usuários e a organização das pessoas com as quais estes mantêm relações financeiras, independentemente de tais pessoas possuírem uma conta no DPN.
+
+Essa possibilidade é necessária para assegurar a utilização individual da aplicação, sem condicionar sua utilidade à adesão de terceiros.
+
+\subsubsection{Registro e acompanhamento de dívidas}
+
+O MVP deverá contemplar o registro de dívidas tanto pelo credor quanto pelo devedor, permitindo acompanhar valores a pagar e a receber.
+
+Cada dívida constituirá uma obrigação independente, com origem, condições, saldo e histórico próprios. Uma mesma relação entre duas pessoas poderá compreender múltiplas obrigações, sem que estas sejam necessariamente consolidadas em um único saldo.
+
+O acompanhamento deverá admitir dívidas com ou sem vencimentos previamente definidos, incluindo aquelas cujo pagamento tenha sido acordado de forma parcelada.
+
+\subsubsection{Acompanhamento pessoal e colaborativo}
+
+As modalidades pessoal e colaborativa deverão estar presentes desde a primeira versão da aplicação.
+
+Na modalidade pessoal, o usuário poderá registrar e acompanhar suas obrigações de maneira independente, sem necessidade de reconhecimento por terceiros.
+
+Na modalidade colaborativa, o estabelecimento da obrigação e as movimentações que afetem seu saldo ou suas condições dependerão do consentimento das partes envolvidas.
+
+Uma dívida inicialmente pessoal poderá ser posteriormente compartilhada com outro usuário. O responsável pelo registro poderá optar pelo compartilhamento do saldo e das condições vigentes ou incluir o histórico das movimentações anteriores.
+
+O estabelecimento da colaboração estará condicionado ao reconhecimento das informações compartilhadas pela contraparte.
+
+Uma vez estabelecida a colaboração, o MVP não oferecerá mecanismos para seu encerramento formal ou conversão em registros exclusivamente pessoais. A ausência de novas interações por uma das partes não implicará a exclusão da obrigação ou de seu histórico.
+
+\subsubsection{Pagamentos e comprovantes}
+
+A aplicação deverá permitir o registro de pagamentos integrais, parciais e antecipados, possibilitando o acompanhamento do saldo remanescente de cada obrigação.
+
+No escopo do MVP, cada pagamento será associado a uma única dívida. A distribuição de um pagamento entre múltiplas obrigações não será contemplada nesta etapa.
+
+O registro poderá incluir comprovantes, cuja apresentação será opcional e não substituirá o reconhecimento da transação pelas partes envolvidas.
+
+Nas dívidas colaborativas, os pagamentos deverão ser submetidos à confirmação da contraparte. A recusa de um pagamento deverá ser acompanhada de justificativa e permanecer registrada no histórico, sem produzir efeitos sobre o saldo reconhecido da obrigação.
+
+A aplicação não oferecerá mecanismos de mediação, arbitragem ou discussão de divergências. A resolução de eventuais conflitos permanecerá sob responsabilidade das pessoas envolvidas.
+
+\subsubsection{Parcelamentos e vencimentos}
+
+O MVP deverá permitir o estabelecimento de condições de pagamento parcelado, contemplando a definição dos valores e vencimentos das parcelas.
+
+O acompanhamento deverá possibilitar a identificação das parcelas quitadas, pendentes e em atraso, bem como a disponibilização de lembretes relacionados aos vencimentos.
+
+Os mecanismos de notificação deverão respeitar os princípios de privacidade, autonomia e leveza na comunicação, evitando que o acompanhamento das obrigações se transforme em uma forma de cobrança excessiva.
+
+\subsubsection{Renegociações e ajustes}
+
+As condições inicialmente estabelecidas para uma dívida poderão ser modificadas ao longo de sua existência, permitindo adequar os acordos às circunstâncias das pessoas envolvidas.
+
+O MVP deverá contemplar alterações no valor da obrigação, na quantidade de parcelas, nos vencimentos e nas demais condições de pagamento, incluindo acréscimos, abatimentos, compensações e perdões totais ou parciais.
+
+A incidência de juros constituirá uma condição opcional da obrigação. Sua existência e seus critérios de aplicação deverão decorrer do acordo estabelecido entre as partes, não sendo impostos pela aplicação.
+
+Nas dívidas colaborativas, qualquer renegociação ou ajuste que afete as condições reconhecidas da obrigação dependerá do consentimento bilateral.
+
+As alterações deverão preservar o histórico dos acordos anteriores, permitindo compreender a evolução da dívida sem modificar silenciosamente os registros já estabelecidos.
+
+\subsubsection{Histórico e rastreabilidade}
+
+A preservação do histórico constitui uma característica essencial do MVP, e não uma funcionalidade complementar.
+
+A aplicação deverá permitir a compreensão da evolução de cada obrigação, incluindo sua origem, os pagamentos registrados, as confirmações, as recusas e as alterações nas condições estabelecidas.
+
+Nas relações colaborativas, deverá ser possível distinguir as informações propostas por uma das partes daquelas efetivamente reconhecidas por ambas.
+
+A rastreabilidade deverá contribuir para a transparência das relações financeiras, sem introduzir complexidade desnecessária à experiência dos usuários.
+
+\subsection{Funcionalidades postergadas}
+
+Determinadas funcionalidades identificadas durante a concepção do domínio não serão incorporadas ao MVP. Sua postergação decorre da possibilidade de validar a proposta central da aplicação sem introduzir, nesta etapa, a complexidade adicional associada a esses cenários.
+
+Entre as funcionalidades postergadas, encontram-se:
+
+\begin{itemize}
+    \item divisão de despesas coletivas e acompanhamento de obrigações originadas em grupos;
+    \item distribuição de um único pagamento entre múltiplas dívidas;
+    \item manutenção de dívidas contínuas, destinadas à consolidação de sucessivas movimentações financeiras entre duas pessoas;
+    \item criação de registros individuais a partir de dívidas colaborativas;
+    \item encerramento formal da colaboração entre as partes.
+\end{itemize}
+
+A postergação dessas funcionalidades não representa sua exclusão definitiva da proposta do produto. Sua incorporação deverá ser avaliada em etapas posteriores, considerando a experiência adquirida durante o desenvolvimento e a utilização da primeira versão.
+
+\subsection{Perspectivas de evolução}
+
+Embora o MVP estabeleça os limites da primeira versão funcional, as decisões de modelagem e arquitetura deverão considerar as possibilidades de evolução identificadas durante a concepção

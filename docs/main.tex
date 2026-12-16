@@ -1,0 +1,93 @@
+\documentclass[12pt,a4paper]{article}
+
+% Pacotes
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{geometry}
+\usepackage{setspace}
+
+% Referências bibliográficas
+\usepackage[
+    backend=biber,
+    style=numeric,
+    sorting=none
+]{biblatex}
+
+\addbibresource{refs.bib}
+
+% Hiperlinks
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+]{hyperref}
+
+% Configurações do documento
+\geometry{a4paper, margin=2cm}
+\onehalfspacing
+
+\hypersetup{
+    pdftitle={Divide pra Nois -- Concepção e especificação do projeto},
+    pdfauthor={Samuel de Souza Carvalho Almeida},
+    pdfsubject={Documento de concepção e engenharia de software}
+}
+
+% Comandos personalizados
+\newcommand{\principio}[1]{\begin{quote}\bfseries #1\end{quote}}
+
+\begin{document}
+
+% Capa
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\begin{singlespace}
+\vspace*{2.5cm}
+
+\rule{0.88\textwidth}{0.6pt}\par
+\vspace{0.8cm}
+{\fontsize{28}{34}\selectfont\bfseries Divide pra Nois\par}
+\vspace{0.45cm}
+{\Large Concepção e especificação do projeto\par}
+\vspace{0.8cm}
+\rule{0.88\textwidth}{0.6pt}\par
+
+\vspace{2cm}
+{\large\bfseries Samuel de Souza Carvalho Almeida\par}
+\vspace{0.3cm}
+{\normalsize Criador da ideia e autor do projeto e deste documento\par}
+
+\vfill
+{\normalsize Versão 0.2\enspace\textbullet\enspace Documento em evolução\par}
+\vspace{0.4cm}
+{\normalsize 16 de dezembro de 2026\par}
+\vspace*{0.8cm}
+\end{singlespace}
+\end{titlepage}
+
+% Sumário
+\tableofcontents
+\clearpage
+
+% Conteúdo
+\input{secoes/visao}
+\input{secoes/dominio}
+\input{secoes/solucoes-existentes}
+\input{secoes/mvp}
+
+% Referências bibliográficas
+\clearpage
+\begingroup
+\small
+\setlength{\bibitemsep}{0pt}
+\printbibliography[
+    heading=bibintoc,
+    title={Referências consultadas}
+]
+\endgroup
+
+\end{document}
