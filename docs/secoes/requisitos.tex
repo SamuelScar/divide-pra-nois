@@ -1,0 +1,443 @@
+\section{Especificação de requisitos}
+\label{sec:requisitos}
+
+A partir da concepção do domínio e da delimitação do produto mínimo
+viável e das histórias da Seção~\ref{sec:historias-usuario},
+apresentam-se os requisitos funcionais e não funcionais do
+Divide pra Nois.
+
+Os requisitos funcionais descrevem as capacidades que a aplicação
+deverá oferecer aos usuários, enquanto os requisitos não funcionais
+estabelecem características de qualidade e restrições relacionadas
+ao comportamento do sistema.
+
+A identificação individual dos requisitos tem como finalidade
+facilitar sua rastreabilidade durante as etapas de projeto,
+implementação e validação da aplicação.
+
+\subsection{Requisitos funcionais}
+
+\subsubsection{Usuários e contrapartes}
+
+\begin{description}
+
+    \item[RF-01 -- Identificação de usuários.]
+    A aplicação deverá permitir o cadastro, a autenticação e a
+    identificação dos usuários.
+
+    \item[RF-02 -- Registro de contrapartes.]
+    A aplicação deverá permitir o registro e a organização de
+    contrapartes independentemente de estas possuírem uma conta
+    no DPN.
+
+    \item[RF-03 -- Identificação de usuários cadastrados.]
+    A aplicação deverá permitir a identificação de outros
+    usuários do DPN para fins de compartilhamento de obrigações.
+
+\end{description}
+
+\subsubsection{Registro e acompanhamento de dívidas}
+
+\begin{description}
+
+    \item[RF-04 -- Registro de dívidas.]
+    A aplicação deverá permitir que o usuário registre dívidas
+    na condição de credor ou devedor, informando título, valor
+    e identificação das partes envolvidas, podendo acrescentar
+    descrição e documentos anexos.
+
+    \item[RF-05 -- Acompanhamento pessoal.]
+    A aplicação deverá permitir o acompanhamento individual
+    de dívidas sem necessidade de participação ou reconhecimento
+    da contraparte.
+
+    \item[RF-06 -- Independência das obrigações.]
+    A aplicação deverá permitir o registro de múltiplas dívidas
+    entre as mesmas partes, mantendo condições, saldos e históricos
+    independentes.
+
+    \item[RF-07 -- Condições de pagamento.]
+    A aplicação deverá permitir o registro de dívidas simples
+    ou parceladas, contemplando a definição de valores,
+    vencimentos e condições opcionais de juros. O vencimento
+    será opcional nas dívidas simples e obrigatório em cada
+    parcela das dívidas parceladas.
+
+    \item[RF-08 -- Acompanhamento do saldo.]
+    A aplicação deverá apresentar o valor original da obrigação,
+    o saldo remanescente e as condições vigentes, considerando
+    as movimentações registradas pelo titular nas dívidas
+    pessoais e somente as reconhecidas por ambas as partes
+    nas colaborativas.
+
+    \item[RF-09 -- Encerramento e reabertura.]
+    A aplicação deverá encerrar automaticamente a dívida quando
+    seu saldo atingir zero e permitir sua reabertura por correção
+    de pagamento ou alteração das condições que restabeleça saldo
+    devedor, respeitando o consentimento bilateral quando aplicável.
+
+\end{description}
+
+\subsubsection{Compartilhamento e colaboração}
+
+\begin{description}
+
+    \item[RF-10 -- Convite para colaboração.]
+    A aplicação deverá permitir o compartilhamento de uma
+    dívida com outro usuário mediante o envio de um convite.
+
+    \item[RF-11 -- Reconhecimento da obrigação.]
+    A aplicação deverá permitir que o destinatário aceite
+    ou recuse o convite, exigindo justificativa em caso
+    de recusa. O aceite deverá corresponder às informações
+    apresentadas; alterações antes da resposta exigirão nova
+    apresentação das informações à contraparte.
+
+    \item[RF-12 -- Tratamento de convites recusados.]
+    A aplicação deverá preservar o registro pessoal do
+    responsável pelo convite, registrar a recusa e permitir
+    o envio de novo convite posteriormente, sem atribuir
+    uma obrigação à contraparte.
+
+    \item[RF-13 -- Compartilhamento do histórico.]
+    A aplicação deverá permitir que o responsável pelo
+    compartilhamento escolha entre disponibilizar o histórico
+    anterior da obrigação ou compartilhar somente os valores
+    e as condições vigentes, incluindo as movimentações
+    realizadas a partir do envio do convite.
+
+    \item[RF-14 -- Acompanhamento colaborativo.]
+    A aplicação deverá permitir que ambas as partes acompanhem
+    uma obrigação reconhecida conjuntamente, submetendo as
+    alterações de suas informações e condições e as movimentações
+    financeiras ao consentimento bilateral. O encerramento
+    da colaboração seguirá a regra específica do RF-15.
+
+    \item[RF-15 -- Encerramento da colaboração.]
+    A aplicação deverá permitir que qualquer participante
+    encerre a colaboração, possibilitando a continuidade
+    independente dos registros pessoais a partir das últimas
+    informações reconhecidas conjuntamente.
+
+    \item[RF-16 -- Solicitações não confirmadas.]
+    A aplicação deverá preservar as solicitações pendentes
+    no momento do encerramento da colaboração, impedindo sua
+    confirmação posterior naquele vínculo e a produção de
+    efeitos financeiros.
+
+    \item[RF-17 -- Restabelecimento da colaboração.]
+    A aplicação deverá permitir o compartilhamento posterior
+    de registros pessoais mediante novo reconhecimento da
+    contraparte, sem reconciliação automática das movimentações
+    realizadas individualmente.
+
+    \item[RF-18 -- Coexistência de registros.]
+    A aplicação deverá permitir a manutenção simultânea de
+    registros pessoais e colaborativos referentes à mesma
+    obrigação, oferecendo meios para evitar sua contabilização
+    em duplicidade.
+
+    \item[RF-19 -- Exclusão de registros pessoais.]
+    A aplicação deverá permitir a exclusão do registro pessoal
+    do usuário sem eliminar informações pertencentes à
+    contraparte. Nas obrigações colaborativas, a exclusão
+    deverá ser precedida pelo encerramento da colaboração.
+    A exclusão não deverá representar quitação da obrigação.
+
+\end{description}
+
+\subsubsection{Pagamentos e comprovantes}
+
+\begin{description}
+
+    \item[RF-20 -- Registro de pagamentos.]
+    A aplicação deverá permitir o registro de pagamentos
+    integrais, parciais e antecipados, vinculados individualmente
+    a uma dívida, com valor positivo e limitado ao respectivo
+    saldo devedor.
+
+    \item[RF-21 -- Informações do pagamento.]
+    A aplicação deverá registrar o valor e a data de realização
+    do pagamento, preservando separadamente a data de registro
+    na aplicação e permitindo a inclusão de uma descrição.
+
+    \item[RF-22 -- Comprovantes.]
+    A aplicação deverá permitir a inclusão opcional de
+    comprovantes de pagamento, sem atribuir a esses documentos
+    o reconhecimento automático da transação.
+
+    \item[RF-23 -- Confirmação de pagamentos.]
+    A aplicação deverá submeter os pagamentos registrados em
+    dívidas colaborativas à confirmação da contraparte,
+    impedindo que o autor confirme o próprio registro.
+    Pagamentos pendentes ou recusados não deverão alterar
+    o saldo compartilhado. A confirmação deverá respeitar
+    o saldo vigente, inclusive em operações concorrentes.
+    Nas dívidas pessoais, o registro produzirá efeito imediato.
+
+    \item[RF-24 -- Recusa de pagamentos.]
+    A aplicação deverá permitir a recusa justificada de
+    pagamentos, preservando a ocorrência no histórico e
+    possibilitando sua correção e submissão posterior.
+
+    \item[RF-25 -- Correção de pagamentos.]
+    A aplicação deverá permitir a correção de pagamentos
+    anteriormente registrados, preservando as informações
+    originais. Nas dívidas pessoais, a correção produzirá
+    efeito imediato. Nas colaborativas, qualquer participante
+    poderá solicitar a correção de um pagamento confirmado,
+    cujo efeito dependerá do aceite da contraparte. Até esse
+    aceite, permanecerão os efeitos do pagamento anterior;
+    após ele, será aplicado apenas o ajuste necessário ao saldo.
+    Pagamentos recusados poderão ser corrigidos e reenviados
+    pelo responsável, sem efeito financeiro até sua confirmação.
+
+    \item[RF-26 -- Quitação integral.]
+    A aplicação deverá permitir o registro da quitação integral
+    do saldo remanescente, incluindo as parcelas vincendas,
+    quando existentes. Nas dívidas colaborativas, o saldo
+    somente será abatido após a confirmação da contraparte.
+
+\end{description}
+
+\subsubsection{Parcelamentos e vencimentos}
+
+\begin{description}
+
+    \item[RF-27 -- Definição de parcelas.]
+    A aplicação deverá permitir a definição da quantidade,
+    dos valores e dos vencimentos das parcelas de uma dívida,
+    garantindo que sua soma corresponda ao total que estiver
+    sendo parcelado.
+
+    \item[RF-28 -- Acompanhamento de parcelas.]
+    A aplicação deverá permitir a identificação de parcelas
+    quitadas, parcialmente pagas, pendentes e em atraso,
+    permitindo a coexistência de pagamento parcial e atraso.
+
+    \item[RF-29 -- Pagamento parcial de parcela.]
+    A aplicação deverá manter o valor remanescente de uma
+    parcela parcialmente paga associado à própria parcela,
+    preservando seu vencimento original.
+
+    \item[RF-30 -- Distribuição de pagamentos excedentes.]
+    A aplicação deverá permitir que o valor excedente ao saldo
+    de uma parcela seja destinado às parcelas subsequentes ou
+    finais, conforme critério estabelecido na criação da dívida
+    ou no registro do pagamento, observando-se o consentimento
+    bilateral quando aplicável. Um critério previamente
+    estabelecido deverá ser respeitado; na sua ausência,
+    o responsável pelo registro poderá escolher entre a ordem
+    dos vencimentos seguintes e o abatimento a partir do final
+    do parcelamento, respeitando o saldo total da dívida.
+
+    \item[RF-31 -- Lembretes de vencimento.]
+    A aplicação deverá disponibilizar lembretes relacionados
+    aos vencimentos das obrigações e de suas respectivas
+    parcelas.
+
+\end{description}
+
+\subsubsection{Renegociações e ajustes}
+
+\begin{description}
+
+    \item[RF-32 -- Alteração de condições.]
+    A aplicação deverá permitir alterações no valor da dívida,
+    nas informações descritivas, nos vencimentos, na quantidade
+    de parcelas, nos juros e nas demais condições estabelecidas.
+    Nas dívidas pessoais, as alterações produzirão efeito imediato,
+    preservando as informações anteriores no histórico.
+
+    \item[RF-33 -- Renegociação de parcelamentos.]
+    A aplicação deverá permitir a conversão entre dívidas
+    simples e parceladas, bem como a renegociação da totalidade
+    da obrigação ou de seu saldo remanescente, preservando
+    os pagamentos anteriores e as condições substituídas.
+
+    \item[RF-34 -- Ajustes financeiros.]
+    A aplicação deverá permitir o registro de acréscimos,
+    abatimentos, compensações e perdões totais ou parciais,
+    distinguindo essas alterações dos pagamentos realizados.
+    Um ajuste que resulte em saldo zero deverá encerrar a dívida,
+    sem ser contabilizado como pagamento.
+
+    \item[RF-35 -- Reconhecimento de alterações.]
+    A aplicação deverá exigir justificativa e consentimento
+    bilateral para alterações em dívidas colaborativas,
+    inclusive aquelas de natureza descritiva. A contraparte
+    deverá poder aceitar ou recusar a proposta, mantendo-se
+    as condições vigentes até seu aceite e preservando-se
+    as propostas recusadas no histórico.
+
+\end{description}
+
+\subsubsection{Histórico, consultas e notificações}
+
+\begin{description}
+
+    \item[RF-36 -- Consulta ao histórico.]
+    A aplicação deverá permitir a consulta à evolução de cada
+    obrigação, contemplando sua origem, movimentações,
+    confirmações, recusas, correções e renegociações,
+    respeitando os limites de compartilhamento do histórico.
+
+    \item[RF-37 -- Identificação de propostas.]
+    A aplicação deverá permitir a distinção entre informações
+    propostas, reconhecidas, recusadas e pendentes de
+    confirmação.
+
+    \item[RF-38 -- Listagem e filtragem.]
+    A aplicação deverá permitir a consulta de dívidas por
+    situação, modalidade de acompanhamento, existência de
+    parcelamento e posição do usuário como credor ou devedor.
+    Deverá permitir a consulta de dívidas com parcelas em aberto
+    no mês corrente e a coexistência das situações de pagamento
+    parcial e atraso.
+
+    \item[RF-39 -- Resumo financeiro.]
+    A aplicação deverá apresentar os totais a pagar, a receber,
+    pagos, recebidos e vencidos, permitindo a seleção de período.
+    Nas dívidas colaborativas, deverá considerar apenas as
+    informações reconhecidas por ambas as partes, distinguir
+    pagamentos de ajustes financeiros e oferecer meios para
+    evitar a contabilização duplicada de uma mesma obrigação.
+
+    \item[RF-40 -- Avisos de colaboração.]
+    A aplicação deverá avisar os destinatários sobre convites
+    e solicitações de confirmação de pagamentos ou alterações,
+    informar os proponentes sobre as respectivas decisões e
+    comunicar aos participantes o encerramento da colaboração.
+
+\end{description}
+
+\subsection{Requisitos não funcionais}
+
+Os requisitos a seguir concretizam os princípios de experiência
+e confiança e orientam a arquitetura da Seção~\ref{sec:arquitetura}.
+Os critérios quantitativos ainda não definidos são indicados
+ao final desta seção.
+
+\begin{description}
+
+    \item[RNF-01 -- Controle de acesso e privacidade.]
+    O servidor deverá verificar a identidade e a autorização
+    em cada operação protegida. Registros pessoais deverão
+    ser acessíveis apenas ao titular; registros compartilhados,
+    apenas aos participantes autorizados, respeitando os limites
+    do histórico disponibilizado e dos respectivos anexos.
+
+    \item[RNF-02 -- Proteção da comunicação e dos arquivos.]
+    A comunicação entre os clientes e a API deverá utilizar HTTPS.
+    Documentos e comprovantes deverão permanecer em armazenamento
+    privado, com acesso condicionado à autorização do usuário.
+
+    \item[RNF-03 -- Consistência das movimentações.]
+    A aplicação deverá manter consistentes os saldos da dívida,
+    a distribuição entre parcelas e o histórico. Decisões e seus
+    efeitos financeiros deverão ser registrados na mesma transação,
+    com verificação das condições vigentes, impedindo que operações
+    concorrentes produzam abatimentos superiores ao saldo disponível.
+
+    \item[RNF-04 -- Idempotência das confirmações.]
+    O reenvio de uma mesma confirmação ou decisão já processada
+    não deverá repetir seus efeitos financeiros nem duplicar
+    a decisão no histórico. Uma proposta alterada deverá ser
+    apresentada novamente antes de poder ser reconhecida.
+
+    \item[RNF-05 -- Rastreabilidade das alterações.]
+    O histórico deverá identificar o responsável, a data de registro,
+    as informações propostas e a decisão correspondente, preservando
+    as versões anteriores de pagamentos e condições modificadas.
+    A data de ocorrência de um pagamento deverá permanecer distinta
+    da data de registro na aplicação.
+
+    \item[RNF-06 -- Clareza e uso em diferentes dispositivos.]
+    A interface web deverá adaptar os fluxos de registro, consulta
+    e confirmação a computadores e dispositivos móveis, mantendo
+    legíveis os valores, vencimentos e estados das solicitações.
+    Deverá distinguir propostas pendentes de informações reconhecidas
+    e empregar linguagem que não constranja os participantes.
+
+    \item[RNF-07 -- Confiabilidade dos avisos.]
+    Falhas no envio de avisos não deverão desfazer operações
+    concluídas nem repetir seus efeitos financeiros. As pendências
+    de envio deverão ser persistidas junto com a operação que as
+    originar, permitindo sua retomada em segundo plano, conforme
+    a política de notificações que vier a ser definida.
+
+    \item[RNF-08 -- Manutenibilidade.]
+    As regras de negócio deverão estar separadas da interface
+    de usuário, da comunicação HTTP e dos mecanismos de persistência.
+    Os contratos da API e as responsabilidades dos módulos deverão
+    permitir a evolução da interface sem duplicar as regras do domínio.
+
+\end{description}
+
+\subsection{Rastreabilidade entre histórias e requisitos}
+
+A Tabela~\ref{tab:rastreabilidade} relaciona as histórias aos
+requisitos funcionais correspondentes. O RF-01 sustenta o acesso
+às funcionalidades protegidas e não possui uma história própria
+nesta versão. Os requisitos não funcionais se aplicam de forma
+transversal às funcionalidades pertinentes.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Correspondência entre histórias de usuário e requisitos funcionais.}
+    \label{tab:rastreabilidade}
+    \begin{tabular}{ll}
+        \hline
+        \textbf{História} & \textbf{Requisitos funcionais} \\
+        \hline
+        HU01 & RF-04 a RF-08 \\
+        HU02 & RF-07, RF-27, RF-28, RF-30 \\
+        HU03 & RF-09, RF-32 a RF-34, RF-36 \\
+        HU04 & RF-19 \\
+        HU05 & RF-03, RF-10, RF-13, RF-40 \\
+        HU06 & RF-11 a RF-14 \\
+        HU07 & RF-15 a RF-17 \\
+        HU08 & RF-20 a RF-23 \\
+        HU09 & RF-23, RF-24 \\
+        HU10 & RF-25 \\
+        HU11 & RF-29, RF-30 \\
+        HU12 & RF-09, RF-26 \\
+        HU13 & RF-32 a RF-35 \\
+        HU14 & RF-14, RF-34, RF-35, RF-37 \\
+        HU15 & RF-09, RF-25, RF-35 \\
+        HU16 & RF-02 \\
+        HU17 & RF-08, RF-28, RF-38 \\
+        HU18 & RF-13, RF-16, RF-36, RF-37 \\
+        HU19 & RF-18, RF-34, RF-39 \\
+        HU20 & RF-31 \\
+        HU21 & RF-05, RF-18 \\
+        HU22 & RF-40 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Definições pendentes de detalhamento}
+
+As capacidades descritas estabelecem o escopo pretendido, mas
+os pontos abaixo ainda exigem detalhamento antes da implementação
+dos respectivos fluxos:
+
+\begin{itemize}
+    \item moeda e precisão dos valores, arredondamento das parcelas
+    e dos ajustes, critérios de juros e eventual cálculo automático;
+    \item datas de referência e limites dos períodos usados no resumo
+    financeiro, distinguindo vencimento, ocorrência e registro;
+    \item forma de identificar registros pessoais e colaborativos
+    da mesma obrigação para evitar sua contabilização duplicada;
+    \item canais, frequência e preferências de notificações, bem como
+    prazos e condições de reenvio de convites;
+    \item tipos, limites e retenção dos anexos, além do tratamento
+    do histórico do titular após a exclusão de um registro pessoal,
+    preservando os registros pertencentes à contraparte;
+    \item navegadores suportados, metas de desempenho e disponibilidade
+    e política de cópias de segurança e recuperação.
+\end{itemize}
+
+Essas definições deverão complementar os requisitos correspondentes
+com critérios verificáveis, sem alterar as regras já estabelecidas
+de consentimento, privacidade e preservação dos registros compartilhados.

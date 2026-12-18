@@ -1,0 +1,138 @@
+\section{Arquitetura de software}
+\label{sec:arquitetura}
+
+A arquitetura planejada para o Divide pra Nois seguirá o modelo
+cliente-servidor da Figura~\ref{fig:arquitetura-dpn}. A aplicação web
+progressiva (PWA) será usada no navegador e poderá ser instalada
+quando houver suporte no dispositivo. Ela consumirá uma API REST
+por HTTPS, com dados estruturados em JSON. O contrato da API permitirá
+trocar a interface ou criar outros clientes sem duplicar as regras de negócio.
+
+A PWA será o cliente da primeira versão. Os demais clientes indicados
+na figura representam possibilidades de evolução. A escolha das
+tecnologias de implementação permanece em aberto.
+
+\begin{figure}[htbp]
+    \centering
+    \begingroup
+    \renewcommand{\baselinestretch}{1}\selectfont
+    \definecolor{dpnAzul}{HTML}{163550}
+    \definecolor{dpnVerde}{HTML}{006B65}
+    \definecolor{dpnMenta}{HTML}{EAF7F4}
+    \definecolor{dpnCinza}{HTML}{42596D}
+    \definecolor{dpnBorda}{HTML}{A6B9C8}
+    \definecolor{dpnGelo}{HTML}{F3F7FA}
+    \definecolor{dpnCobre}{HTML}{944010}
+    \definecolor{dpnCreme}{HTML}{FFF4E9}
+    \resizebox{\linewidth}{!}{%
+    \begin{tikzpicture}[
+        x=1cm, y=1cm, >=latex,
+        every node/.style={inner sep=0pt, text=dpnAzul, align=center,
+            font=\fontfamily{phv}\fontsize{10}{12}\selectfont},
+        caixa/.style={rounded corners=5pt, line width=.7pt},
+        titulo/.style={font=\fontfamily{phv}\bfseries\fontsize{12}{14}\selectfont},
+        nome/.style={font=\fontfamily{phv}\bfseries\fontsize{10.5}{12}\selectfont},
+        detalhe/.style={text=dpnCinza, font=\fontfamily{phv}\fontsize{9.5}{11.5}\selectfont},
+        fluxo/.style={draw=dpnAzul, line width=.95pt, ->},
+        icone/.style={line width=.95pt, line join=round, line cap=round}
+    ]
+        % Clientes. Apenas a PWA integra a primeira versão.
+        \draw[caixa, draw=dpnVerde, fill=dpnMenta]
+            (0,6.85) rectangle (8.1,8.30);
+        \begin{scope}[shift={(1.05,7.575)},icone,draw=dpnVerde]
+            \draw[rounded corners=1.5pt] (-.40,-.27) rectangle (.25,.29);
+            \draw (-.39,.13) -- (.24,.13);
+            \draw[rounded corners=1.4pt,fill=dpnMenta] (.06,-.36) rectangle (.40,.09);
+            \draw (.19,-.28) -- (.27,-.28);
+        \end{scope}
+        \node[titulo,text=dpnVerde] at (4.58,7.84) {Frontend web (PWA)};
+        \node[detalhe] at (4.58,7.29) {Navegador ou aplicativo instalado};
+        \draw[caixa, draw=dpnCinza, densely dashed, fill=dpnGelo]
+            (8.7,6.85) rectangle (16.8,8.30);
+        \node[titulo] at (12.75,7.84) {Outros clientes};
+        \node[detalhe] at (12.75,7.29) {Integrações futuras pela mesma API};
+
+        % A API é a interface do backend, na mesma unidade de implantação.
+        \draw[fluxo,<->] (4.05,6.84) -- (4.05,5.85);
+        \draw[fluxo,<->,dashed,draw=dpnCinza] (12.75,6.84) -- (12.75,5.85);
+        \node[nome] at (8.40,6.35) {HTTPS \enspace / \enspace JSON};
+        \draw[caixa,draw=dpnAzul,fill=white] (0,2.88) rectangle (16.8,5.84);
+        \fill[dpnAzul,rounded corners=5pt] (0,4.90) rectangle (16.8,5.84);
+        \fill[dpnAzul] (0,4.85) rectangle (16.8,5.22);
+        \node[titulo,text=white,anchor=west] at (.45,5.34) {Backend monolítico modular};
+        \node[nome,text=white,anchor=east] at (16.34,5.34) {API REST};
+        % Grupos de responsabilidades, sem fixar os limites dos módulos.
+        \draw[dpnBorda] (5.6,3.26) -- (5.6,4.47) (11.2,3.26) -- (11.2,4.47);
+        \node[nome] at (2.8,4.22) {Controle de acesso};
+        \node[detalhe] at (2.8,3.56) {Identificação do usuário\\e verificação de permissões};
+        \node[nome] at (8.4,4.22) {Dívidas e pagamentos};
+        \node[detalhe] at (8.4,3.56) {Cálculo de saldos, parcelas\\e histórico de movimentações};
+        \node[nome] at (14,4.22) {Colaboração};
+        \node[detalhe] at (14,3.56) {Convites, confirmações\\e renegociações};
+
+        % O backend utiliza os três recursos em conjunto.
+        \draw[dpnAzul,line width=.95pt] (8.4,2.88) -- (8.4,2.46);
+        \draw[fluxo,rounded corners=3pt] (8.4,2.46) -| (2.69,1.91);
+        \draw[fluxo] (8.4,2.46) -- (8.4,1.91);
+        \draw[fluxo,rounded corners=3pt] (8.4,2.46) -| (14.11,1.91);
+        \fill[dpnAzul] (8.4,2.46) circle (1.7pt);
+        \draw[caixa,draw=dpnBorda,fill=dpnGelo] (0,0) rectangle (5.38,1.9);
+        \draw[caixa,draw=dpnBorda,fill=dpnGelo] (5.71,0) rectangle (11.09,1.9);
+        \draw[caixa,draw=dpnCobre,fill=dpnCreme] (11.42,0) rectangle (16.8,1.9);
+        \node[nome] at (2.69,1.35) {Banco de dados};
+        \node[detalhe] at (2.69,.64) {Dívidas, saldos, histórico\\e referências aos anexos};
+        \node[nome] at (8.4,1.35) {Arquivos privados};
+        \node[detalhe] at (8.4,.64) {Documentos das dívidas\\e comprovantes de pagamento};
+        \node[nome,text=dpnCobre] at (14.11,1.35) {Fila de tarefas};
+        \node[detalhe] at (14.11,.64) {Avisos e lembretes enviados\\em segundo plano};
+    \end{tikzpicture}%
+    }
+    \endgroup
+    \caption{Arquitetura do Divide pra Nois e recursos utilizados pelo backend.}
+    \label{fig:arquitetura-dpn}
+\end{figure}
+
+\subsection{Responsabilidades do backend}
+
+O monólito modular constituirá uma única aplicação, inicialmente
+hospedada na VPS do projeto. O processamento de tarefas poderá ocorrer
+em processos de segundo plano da mesma aplicação. Os princípios SOLID
+orientarão a separação entre regras de negócio, comunicação HTTP
+e acesso aos dados, atendendo ao RNF-08.
+
+O servidor verificará a identidade e as permissões do usuário em cada
+operação protegida, inclusive na consulta a convites e comprovantes,
+conforme os RNF-01 e RNF-02. O acesso ao histórico e aos anexos
+respeitará os limites definidos no compartilhamento.
+O banco manterá os registros financeiros e as referências aos arquivos.
+Os anexos ficarão em armazenamento privado.
+
+\subsection{Consistência das confirmações e alterações}
+
+Pagamentos pendentes ou recusados não alteram o saldo compartilhado.
+Quando a contraparte confirmar um pagamento, o backend verificará a
+identidade de quem responde, a versão apresentada, a vigência da
+colaboração, o estado da solicitação e o saldo disponível. A decisão,
+o histórico, o saldo e a distribuição entre parcelas serão atualizados
+na mesma transação. Operações concorrentes deverão respeitar o saldo
+vigente no momento de sua aplicação. Repetir uma confirmação não gerará
+um segundo abatimento nem duplicará a decisão, conforme os RNF-03 e RNF-04.
+
+O mesmo cuidado se aplicará às correções e renegociações. Uma correção
+de pagamento confirmado preservará os efeitos anteriores até seu aceite;
+após ele, será aplicado apenas o ajuste necessário, mantendo o registro
+original no histórico. O encerramento da colaboração impedirá a aplicação
+de solicitações ainda pendentes naquele vínculo.
+
+\subsection{Notificações em segundo plano}
+
+A API responderá assim que a transação for concluída. A outra parte
+verá as informações atualizadas na próxima consulta autorizada.
+
+As pendências de notificação serão persistidas na mesma transação
+da operação que as originar, conforme o RNF-07. O processamento em
+segundo plano encaminhará essas pendências à fila e registrará
+as tentativas de envio. Assim, uma falha entre a conclusão da operação
+e o envio do aviso poderá ser tratada sem perder a pendência ou repetir
+a confirmação financeira. Os canais e a política de reenvio serão
+detalhados posteriormente.

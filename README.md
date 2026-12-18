@@ -3,9 +3,11 @@ Divide pra nois é um aplicativo simples para facilitar o controle de dívidas p
 
 ## Estado do projeto
 
-O projeto está em fase de discussão teórica e planejamento. As tecnologias e a arquitetura da aplicação ainda não foram definidas.
+O projeto está em fase de discussão teórica e planejamento. A arquitetura planejada está descrita no documento principal; as tecnologias de implementação ainda não foram escolhidas.
 
 O [documento principal do projeto](docs/divide-pra-nois.pdf) reúne a concepção da aplicação e será atualizado conforme as ideias e decisões forem amadurecendo.
+
+O [arquivo principal em LaTeX](docs/main.tex) organiza as seções que compõem o documento.
 
 ## Disclaimer
 

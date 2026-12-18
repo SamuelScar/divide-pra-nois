@@ -1,0 +1,432 @@
+\section{Histórias de usuário}
+\label{sec:historias-usuario}
+
+Esta seção apresenta as histórias de usuário contempladas no
+produto mínimo viável (MVP) do Divide pra Nois, considerando
+as regras de negócio e os limites de escopo estabelecidos
+nas seções anteriores.
+
+As histórias são organizadas por contexto funcional e
+acompanhadas de critérios de aceitação
+que estabelecem as condições esperadas para seu atendimento.
+
+Funcionalidades auxiliares, como cadastro de conta e
+autenticação, não são detalhadas
+nesta seção, cujo foco está nas funcionalidades relacionadas
+ao domínio da aplicação. O cadastro e a autenticação são
+contemplados no RF-01 da Seção~\ref{sec:requisitos}.
+
+\subsection{Cadastro e acompanhamento de dívidas}
+
+\subsubsection{HU01 -- Cadastrar dívida simples}
+
+Como usuário, quero cadastrar uma dívida para acompanhar
+meus valores a pagar ou a receber.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Título, valor e identificação da contraparte
+    são obrigatórios.
+    \item Identificar a posição do usuário como credor
+    ou devedor.
+    \item Descrição, anexo e data de vencimento são opcionais.
+    \item Não exigir que a contraparte possua conta
+    na aplicação.
+    \item Permitir múltiplas dívidas com a mesma contraparte,
+    mantendo condições, saldos e históricos independentes.
+\end{itemize}
+
+\subsubsection{HU02 -- Cadastrar dívida parcelada}
+
+Como usuário, quero cadastrar uma dívida parcelada para
+acompanhar individualmente suas parcelas.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Exigir as informações básicas de cadastro da HU01.
+    \item Cada parcela deve possuir valor e data de vencimento.
+    \item A soma das parcelas deve corresponder ao valor
+    total acordado.
+    \item Permitir o acompanhamento do saldo de cada parcela.
+    \item Permitir definir previamente o critério de
+    distribuição de pagamentos excedentes.
+\end{itemize}
+
+\subsubsection{HU03 -- Editar dívida pessoal}
+
+Como usuário, quero editar uma dívida pessoal para
+atualizar suas informações e condições.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Não exigir confirmação da contraparte.
+    \item Permitir alterações descritivas, renegociações de valores,
+    juros, parcelas e vencimentos, conversão entre dívidas simples
+    e parceladas e ajustes financeiros, incluindo compensações
+    e perdões.
+    \item Distinguir os ajustes financeiros dos pagamentos realizados.
+    \item Encerrar a dívida quando um ajuste resultar em saldo zero.
+    \item Preservar o histórico das alterações.
+\end{itemize}
+
+\subsubsection{HU04 -- Excluir dívida pessoal}
+
+Como usuário, quero excluir uma dívida pessoal para
+removê-la do meu acompanhamento.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Não afetar registros pertencentes à contraparte.
+    \item A exclusão não deve representar a quitação
+    da obrigação.
+    \item Para retirar uma dívida colaborativa do acompanhamento,
+    encerrar primeiro a colaboração e excluir apenas o registro
+    pessoal resultante.
+\end{itemize}
+
+\subsection{Colaboração}
+
+\subsubsection{HU05 -- Convidar contraparte}
+
+Como usuário, quero convidar a contraparte para acompanhar
+uma dívida de forma colaborativa.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item A contraparte deve possuir conta na aplicação.
+    \item A contraparte deve ser notificada sobre o convite.
+    \item Permitir escolher entre compartilhar o histórico
+    anterior ou somente o saldo e as condições vigentes,
+    juntamente com as movimentações posteriores ao convite.
+    \item A colaboração somente deve ser estabelecida
+    após o aceite.
+    \item O envio do convite não deve atribuir uma obrigação
+    reconhecida à contraparte.
+\end{itemize}
+
+\subsubsection{HU06 -- Responder convite}
+
+Como usuário, quero aceitar ou recusar um convite de
+colaboração para decidir se desejo participar daquele
+acompanhamento.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Apresentar as informações compartilhadas.
+    \item Vincular o aceite às informações apresentadas,
+    exigindo nova apresentação caso tenham sido alteradas
+    antes da resposta.
+    \item Exigir justificativa em caso de recusa.
+    \item Preservar o registro da recusa.
+    \item Em caso de recusa, manter a dívida como pessoal
+    para o responsável pelo registro.
+    \item Permitir o reenvio posterior do convite.
+\end{itemize}
+
+\subsubsection{HU07 -- Encerrar colaboração}
+
+Como usuário, quero encerrar uma colaboração para
+continuar acompanhando a dívida de forma independente.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Qualquer participante pode encerrar a colaboração.
+    \item Preservar as últimas informações reconhecidas
+    por ambas as partes nos registros pessoais independentes
+    dos participantes.
+    \item Preservar as solicitações pendentes no histórico,
+    sem produzir efeitos financeiros.
+    \item Impedir novas confirmações na colaboração encerrada.
+    \item O encerramento da colaboração não deve
+    representar a quitação da dívida.
+    \item Permitir uma nova colaboração mediante
+    convite e aceite, sem reconciliar automaticamente
+    as movimentações realizadas separadamente.
+\end{itemize}
+
+\subsection{Pagamentos}
+
+\subsubsection{HU08 -- Registrar pagamento}
+
+Como usuário, quero registrar um pagamento para acompanhar
+a evolução do saldo da dívida.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item O valor e a data de ocorrência do pagamento
+    são obrigatórios.
+    \item Descrição e comprovante são opcionais.
+    \item Preservar a data de registro do pagamento.
+    \item Permitir pagamentos integrais, parciais e antecipados.
+    \item O valor deve ser positivo e não pode ultrapassar
+    o saldo devedor.
+    \item Cada pagamento deve estar associado a uma única dívida.
+    \item Exigir confirmação da contraparte em dívidas
+    colaborativas.
+    \item Atualizar imediatamente o saldo em dívidas pessoais.
+\end{itemize}
+
+\subsubsection{HU09 -- Confirmar ou recusar pagamento}
+
+Como usuário, quero confirmar ou recusar um pagamento
+registrado pela contraparte para manter a consistência
+do saldo compartilhado.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Exigir justificativa em caso de recusa.
+    \item Somente pagamentos confirmados devem afetar
+    o saldo compartilhado.
+    \item Verificar o saldo vigente no momento da confirmação,
+    impedindo que pagamentos concorrentes produzam saldo negativo.
+    \item Repetir uma confirmação não deve abater o pagamento
+    novamente.
+    \item Preservar o histórico das decisões.
+    \item Permitir a correção e o novo envio de
+    pagamentos recusados.
+\end{itemize}
+
+\subsubsection{HU10 -- Corrigir pagamento}
+
+Como usuário, quero corrigir um pagamento registrado
+incorretamente para manter as informações da dívida
+atualizadas.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Preservar o registro original do pagamento.
+    \item Aplicar imediatamente a correção em dívidas pessoais.
+    \item Exigir novo consentimento em dívidas colaborativas
+    quando o pagamento original já tiver sido confirmado.
+    \item Permitir que qualquer uma das partes solicite a correção
+    de um pagamento confirmado; a contraparte deverá reconhecê-la.
+    \item Manter os efeitos do pagamento confirmado enquanto
+    sua correção não for aceita, aplicando apenas o ajuste
+    necessário após o aceite.
+    \item Permitir que o responsável corrija e reenvie pagamentos
+    recusados, sem efeito no saldo até sua confirmação.
+\end{itemize}
+
+\subsubsection{HU11 -- Distribuir pagamento entre parcelas}
+
+Como usuário, quero distribuir o valor que exceder o saldo de uma
+parcela entre as demais parcelas da mesma dívida para antecipar
+seu pagamento.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Permitir o abatimento das parcelas seguintes,
+    em ordem de vencimento, ou das parcelas finais,
+    a partir do final do parcelamento.
+    \item Respeitar o critério previamente acordado,
+    quando existente.
+    \item Na ausência de critério prévio, permitir que o responsável
+    pelo registro escolha a distribuição ao informar o pagamento.
+    \item Limitar o pagamento ao saldo total da dívida.
+    \item Manter pagamentos parciais vinculados à parcela
+    original, preservando seu vencimento.
+    \item Exigir reconhecimento da distribuição em
+    dívidas colaborativas.
+\end{itemize}
+
+\subsubsection{HU12 -- Quitar dívida}
+
+Como usuário, quero registrar o pagamento integral do saldo de uma
+dívida para concluir seu acompanhamento, seja como credor ou devedor.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Considerar todo o saldo remanescente,
+    incluindo parcelas vincendas.
+    \item Encerrar automaticamente a dívida quando
+    seu saldo atingir zero.
+    \item Exigir confirmação em dívidas colaborativas.
+    \item Preservar o histórico da dívida.
+\end{itemize}
+
+\subsection{Alterações e renegociações}
+
+\subsubsection{HU13 -- Propor alteração de dívida colaborativa}
+
+Como usuário, quero propor alterações em uma dívida
+colaborativa para atualizar suas informações ou condições.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Exigir justificativa para a alteração.
+    \item Permitir alterações descritivas e financeiras.
+    \item Permitir renegociação de valores, juros,
+    parcelas e vencimentos.
+    \item Permitir a conversão entre dívidas simples
+    e parceladas.
+    \item Permitir acréscimos, abatimentos, compensações e perdões.
+    \item Permitir renegociar a totalidade da obrigação ou o saldo
+    remanescente, preservando os pagamentos anteriores.
+    \item Preservar as condições anteriores no histórico.
+\end{itemize}
+
+\subsubsection{HU14 -- Responder proposta de alteração}
+
+Como usuário, quero aceitar ou recusar uma proposta de
+alteração para decidir sobre as novas condições da dívida.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Aplicar alterações somente após o aceite.
+    \item Permitir que a contraparte responda à proposta,
+    sem que o proponente confirme a própria solicitação.
+    \item Manter as condições vigentes enquanto a proposta
+    não for aceita.
+    \item Preservar propostas recusadas no histórico.
+    \item Distinguir ajustes financeiros de pagamentos e
+    encerrar a dívida quando um ajuste aceito resultar em saldo zero.
+\end{itemize}
+
+\subsubsection{HU15 -- Reabrir dívida}
+
+Como usuário, quero reabrir uma dívida encerrada para
+corrigir ou atualizar suas condições.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Preservar o histórico anterior.
+    \item Exigir consentimento de ambas as partes
+    quando a dívida for colaborativa.
+    \item Permitir a reabertura por correção de pagamento
+    ou alteração das condições, quando houver restabelecimento
+    de saldo devedor.
+    \item Favorecer um novo registro quando se tratar
+    de uma obrigação distinta.
+\end{itemize}
+
+\subsection{Consultas e acompanhamento}
+
+\subsubsection{HU16 -- Gerenciar contrapartes}
+
+Como usuário, quero organizar as pessoas com quem possuo
+relações financeiras, independentemente de utilizarem
+a aplicação.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Permitir o registro de contrapartes sem conta no DPN.
+    \item Distinguir uma contraparte registrada pelo usuário
+    de um usuário cadastrado na aplicação.
+    \item O cadastro da contraparte não deve estabelecer
+    colaboração ou atribuir-lhe uma obrigação reconhecida.
+\end{itemize}
+
+\subsubsection{HU17 -- Consultar dívidas}
+
+Como usuário, quero consultar e filtrar minhas dívidas
+para facilitar meu acompanhamento financeiro.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Permitir filtros por situação, modalidade
+    e existência de parcelamento.
+    \item Permitir distinguir valores a pagar e a receber.
+    \item Permitir consultar dívidas com parcelas
+    em aberto no mês corrente.
+    \item Permitir a coexistência das situações de
+    pagamento parcial e atraso.
+\end{itemize}
+
+\subsubsection{HU18 -- Consultar histórico}
+
+Como usuário, quero consultar o histórico de uma dívida
+para compreender sua evolução.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Apresentar pagamentos, alterações, confirmações,
+    recusas e correções.
+    \item Distinguir informações propostas das informações
+    reconhecidas.
+    \item Respeitar as condições de compartilhamento
+    do histórico.
+\end{itemize}
+
+\subsubsection{HU19 -- Consultar resumo financeiro}
+
+Como usuário, quero visualizar um resumo financeiro
+das minhas dívidas para compreender minha situação.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Apresentar os totais a pagar, a receber,
+    pagos, recebidos e vencidos.
+    \item Permitir a seleção de período.
+    \item Considerar somente valores reconhecidos
+    nas dívidas colaborativas.
+    \item Evitar a contabilização duplicada de obrigações.
+    \item Distinguir pagamentos de ajustes financeiros.
+\end{itemize}
+
+\subsubsection{HU20 -- Receber lembretes de vencimento}
+
+Como usuário, quero receber lembretes de vencimentos
+para acompanhar minhas obrigações.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Respeitar a privacidade e a autonomia dos usuários.
+    \item Evitar notificações excessivas ou constrangedoras.
+\end{itemize}
+
+\subsubsection{HU21 -- Manter registros pessoais e colaborativos}
+
+Como usuário, quero conservar um registro pessoal de uma obrigação
+também acompanhada de forma colaborativa para manter minhas próprias
+anotações.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Permitir a coexistência dos registros, sem sincronizar
+    automaticamente as alterações do registro pessoal.
+    \item Manter o acompanhamento colaborativo como referência
+    principal das informações reconhecidas por ambas as partes.
+    \item Oferecer meios para que a mesma obrigação não seja somada
+    duas vezes no resumo financeiro.
+\end{itemize}
+
+\subsubsection{HU22 -- Receber avisos de colaboração}
+
+Como usuário, quero receber avisos sobre convites, pagamentos
+e propostas de alteração para acompanhar as solicitações
+que dependem da minha resposta e as decisões da contraparte.
+
+\paragraph{Critérios de aceitação}
+
+\begin{itemize}
+    \item Avisar o destinatário sobre convites e solicitações
+    de confirmação de pagamentos ou alterações.
+    \item Avisar o proponente sobre o aceite ou a recusa
+    de suas solicitações e os participantes sobre o encerramento
+    da colaboração.
+    \item Direcionar o usuário às informações que ele tem
+    permissão para consultar.
+    \item Uma falha no envio do aviso não deve desfazer
+    uma operação já concluída nem gerar um novo efeito financeiro.
+\end{itemize}
